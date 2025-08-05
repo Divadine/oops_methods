@@ -1,0 +1,27 @@
+class BankAccount:
+    def __init__(self, balance):
+        self.__balance = balance  # Private variable
+
+    def deposit(self, amount):
+        if amount > 0:
+            self.__balance += amount
+
+    def withdraw(self, amount):
+        if self.__balance >= amount:
+            self.__balance -= amount
+        else:
+            print("Insufficient balance")
+
+    def get_balance(self):
+        return self.__balance
+acc = BankAccount(1000)
+acc.deposit(500)
+acc.withdraw(300)
+print("Current Balance:", acc.get_balance())  # ✅ 1200
+
+# Trying to access directly will fail:
+# print(acc.__balance)  ❌ AttributeError
+
+# But you can still access (not recommended):
+print(acc._BankAccount__balance)  # 🚨 Unsafe, but possible in Python
+
